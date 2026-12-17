@@ -7,8 +7,8 @@ SkillProof gives a short test for each skill and shows an honest result.
 
 ## Features
 
-- 8 skills: JavaScript, Python, SQL, React, HTML & CSS, Git, Excel, DSA Basics
-- 8 questions per skill, 2.5 minute timer per test
+- 11 skills: JavaScript, Python, SQL, React, HTML & CSS, Git, Excel, DSA Basics, Java, C++, Power BI
+- 12 questions per skill, 3.5 minute timer per test
 - Short explanation after every answer
 - Score, verdict and full review at the end
 - Best score saved in the browser (localStorage)
@@ -47,5 +47,5 @@ skillproof/
 ## Add a new skill
 
 Open `app.js` and add an entry to the `SKILLS` array with `id`, `name`, `icon`,
-`desc`, `time` and 8 `questions`. Add its keywords to `SKILL_ALIASES` so the
+`desc` and 12 `questions`. Add its keywords to `SKILL_ALIASES` so the
 resume detector can find it too.

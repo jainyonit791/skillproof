@@ -1,4 +1,4 @@
-// ---- Question bank: 8 questions per skill ----
+// ---- Question bank: 12 questions per skill ----
 
 const SKILLS = [
   {
@@ -6,7 +6,6 @@ const SKILLS = [
     name: "JavaScript",
     icon: "JS",
     desc: "Core language, arrays, types",
-    time: 150,
     questions: [
       {
         q: "What does typeof null return in JavaScript?",
@@ -70,6 +69,40 @@ const SKILLS = [
         options: ["var", "let", "function", "global"],
         answer: 1,
         explain: "let and const are block-scoped. var is function-scoped."
+      },
+      {
+        q: "What is the result of 2 + \"2\" in JavaScript?",
+        options: ["4", "\"22\"", "NaN", "TypeError"],
+        answer: 1,
+        explain: "The + operator joins the number to the string, so the result is the string \"22\"."
+      },
+      {
+        q: "Which method removes spaces from both ends of a string?",
+        options: ["trim()", "slice()", "strip()", "split()"],
+        answer: 0,
+        explain: "trim() removes whitespace from the start and end of a string."
+      },
+      {
+        q: "What does JSON.parse() do?",
+        options: [
+          "Turns an object into a JSON string",
+          "Turns a JSON string into a JavaScript value",
+          "Checks JSON and returns true or false",
+          "Sends data to a server"
+        ],
+        answer: 1,
+        explain: "JSON.parse() reads a JSON string and returns a value. JSON.stringify() does the reverse."
+      },
+      {
+        q: "What is a Promise used for?",
+        options: [
+          "Styling components",
+          "Handling asynchronous results",
+          "Looping over arrays",
+          "Storing data in cookies"
+        ],
+        answer: 1,
+        explain: "A Promise represents a value that will be available later: pending, fulfilled or rejected."
       }
     ]
   },
@@ -78,7 +111,6 @@ const SKILLS = [
     name: "Python",
     icon: "PY",
     desc: "Syntax, types, built-ins",
-    time: 150,
     questions: [
       {
         q: "What does len([10, 20, 30]) return?",
@@ -132,6 +164,35 @@ const SKILLS = [
         ],
         answer: 1,
         explain: "pip is Python's package manager. It installs and manages third-party packages."
+      },
+      {
+        q: "What does [x * 2 for x in [1, 2, 3]] return?",
+        options: ["[2, 4, 6]", "[1, 2, 3, 1, 2, 3]", "[1, 4, 9]", "None"],
+        answer: 0,
+        explain: "This is a list comprehension. It doubles every item and builds a new list."
+      },
+      {
+        q: "Which keyword defines a function?",
+        options: ["func", "def", "function", "define"],
+        answer: 1,
+        explain: "Python functions start with def, for example def greet():."
+      },
+      {
+        q: "What does bool(\"\") return?",
+        options: ["True", "False", "None", "Raises an error"],
+        answer: 1,
+        explain: "An empty string is falsy in Python, so bool(\"\") returns False."
+      },
+      {
+        q: "What does open(\"file.txt\") do by default?",
+        options: [
+          "Opens the file for reading",
+          "Opens the file for writing",
+          "Opens the file for appending",
+          "Opens the file in binary mode"
+        ],
+        answer: 0,
+        explain: "The default mode is r (read). open(\"file.txt\", \"w\") opens the file for writing."
       }
     ]
   },
@@ -140,7 +201,6 @@ const SKILLS = [
     name: "SQL",
     icon: "SQL",
     desc: "Queries, joins, filtering",
-    time: 150,
     questions: [
       {
         q: "Which keyword returns only unique rows?",
@@ -204,6 +264,40 @@ const SKILLS = [
         options: ["name LIKE 'A%'", "name LIKE '%A'", "name = 'A*'", "name CONTAINS 'A'"],
         answer: 0,
         explain: "% matches any number of characters. 'A%' means \"starts with A\"."
+      },
+      {
+        q: "Which function returns the total of a numeric column?",
+        options: ["TOTAL()", "SUM()", "ADD()", "COUNT()"],
+        answer: 1,
+        explain: "SUM(amount) adds all the values in the amount column."
+      },
+      {
+        q: "What does a LEFT JOIN return?",
+        options: [
+          "Only matching rows from both tables",
+          "All rows from the left table plus matching rows from the right table",
+          "All rows from the right table only",
+          "Only rows that have NULL values"
+        ],
+        answer: 1,
+        explain: "LEFT JOIN keeps every row from the left table. When there is no match, the right side is NULL."
+      },
+      {
+        q: "Which statement adds new rows to a table?",
+        options: ["INSERT INTO", "UPDATE", "ALTER TABLE", "CREATE ROW"],
+        answer: 0,
+        explain: "INSERT INTO table (columns) VALUES (values) adds rows. UPDATE changes existing rows."
+      },
+      {
+        q: "What does GROUP BY do?",
+        options: [
+          "Sorts the result",
+          "Groups rows with the same values so aggregates work per group",
+          "Removes duplicate rows",
+          "Joins two tables"
+        ],
+        answer: 1,
+        explain: "GROUP BY makes one group per unique value, for example one row per city with COUNT(*)."
       }
     ]
   },
@@ -212,7 +306,6 @@ const SKILLS = [
     name: "React",
     icon: "RE",
     desc: "Hooks, props, JSX",
-    time: 150,
     questions: [
       {
         q: "Which hook stores local state in a function component?",
@@ -281,6 +374,40 @@ const SKILLS = [
         options: ["A lowercase letter", "An uppercase letter", "use", "component"],
         answer: 1,
         explain: "React treats names starting with an uppercase letter as components."
+      },
+      {
+        q: "Which hook stores a value that does NOT cause a re-render when it changes?",
+        options: ["useState", "useRef", "useMemo", "useEffect"],
+        answer: 1,
+        explain: "useRef keeps a value between renders. Changing .current does not re-render the component."
+      },
+      {
+        q: "How does a parent pass data to a child component?",
+        options: ["With state", "With props", "With localStorage", "With CSS"],
+        answer: 1,
+        explain: "The parent sends data as attributes, and the child reads it from props."
+      },
+      {
+        q: "When does useEffect(() => {...}, [count]) run?",
+        options: [
+          "Only once, on mount",
+          "After every render",
+          "After render, whenever count changes",
+          "Before the render"
+        ],
+        answer: 2,
+        explain: "The effect runs on mount and again every time one of its dependencies (count) changes."
+      },
+      {
+        q: "Why do we use a Fragment (<>...</>)?",
+        options: [
+          "To add styles to children",
+          "To group elements without adding an extra DOM node",
+          "To make the page faster",
+          "To create a new component"
+        ],
+        answer: 1,
+        explain: "A Fragment groups elements in JSX without adding a wrapper div to the page."
       }
     ]
   },
@@ -289,7 +416,6 @@ const SKILLS = [
     name: "HTML & CSS",
     icon: "WWW",
     desc: "Tags, selectors, layout",
-    time: 150,
     questions: [
       {
         q: "Which tag shows the largest heading?",
@@ -348,6 +474,40 @@ const SKILLS = [
         options: ["px", "em", "rem", "vh"],
         answer: 2,
         explain: "rem is relative to the root (html) font size. em is relative to the parent."
+      },
+      {
+        q: "Which HTTP method asks a server for data?",
+        options: ["POST", "GET", "PUT", "DELETE"],
+        answer: 1,
+        explain: "GET reads data. POST sends data to create something."
+      },
+      {
+        q: "Which property centers items horizontally in a flex container?",
+        options: [
+          "align-items: center",
+          "justify-content: center",
+          "text-align: center",
+          "margin: auto"
+        ],
+        answer: 1,
+        explain: "justify-content works on the main axis, which is horizontal in a row. align-items works on the cross axis."
+      },
+      {
+        q: "Which input type hides the typed characters?",
+        options: ["type=\"text\"", "type=\"hidden\"", "type=\"password\"", "type=\"secret\""],
+        answer: 2,
+        explain: "type=\"password\" shows dots instead of characters."
+      },
+      {
+        q: "Which meta tag makes a page work well on mobile screens?",
+        options: [
+          "name=\"viewport\"",
+          "name=\"mobile\"",
+          "name=\"responsive\"",
+          "name=\"screen\""
+        ],
+        answer: 0,
+        explain: "The viewport meta tag tells the browser to match the page width to the device width."
       }
     ]
   },
@@ -356,7 +516,6 @@ const SKILLS = [
     name: "Git",
     icon: "GIT",
     desc: "Commits, branches, remotes",
-    time: 150,
     questions: [
       {
         q: "Which command saves staged changes to the local repository?",
@@ -430,6 +589,45 @@ const SKILLS = [
         ],
         answer: 1,
         explain: ".gitignore tells Git to skip files like node_modules, .env or build output."
+      },
+      {
+        q: "Which command creates a new branch and switches to it?",
+        options: [
+          "git branch feature",
+          "git checkout -b feature",
+          "git merge feature",
+          "git branch -d feature"
+        ],
+        answer: 1,
+        explain: "git checkout -b feature creates the branch and moves to it. git switch -c feature does the same."
+      },
+      {
+        q: "What does git clone do?",
+        options: [
+          "Creates an empty branch",
+          "Copies a remote repository to your computer",
+          "Deletes a repository",
+          "Saves a backup on the remote"
+        ],
+        answer: 1,
+        explain: "git clone downloads the full repository, with its history, to a new folder."
+      },
+      {
+        q: "What is a merge conflict?",
+        options: [
+          "A failed push",
+          "Two branches changed the same lines and Git cannot pick one",
+          "A deleted branch",
+          "A commit with no message"
+        ],
+        answer: 1,
+        explain: "Git stops and marks the conflicting lines. You edit the file, then commit the result."
+      },
+      {
+        q: "Which command sends local commits to the remote repository?",
+        options: ["git save", "git upload", "git push", "git send"],
+        answer: 2,
+        explain: "git push uploads your local commits to the remote branch."
       }
     ]
   },
@@ -438,7 +636,6 @@ const SKILLS = [
     name: "Excel",
     icon: "XL",
     desc: "Formulas, lookups, references",
-    time: 150,
     questions: [
       {
         q: "Which function adds a range of numbers?",
@@ -512,6 +709,45 @@ const SKILLS = [
         options: ["=A1 & B1", "=A1 + B1", "=JOIN(A1, B1)", "=MERGE(A1, B1)"],
         answer: 0,
         explain: "The & operator joins text. CONCATENATE(A1, B1) also works."
+      },
+      {
+        q: "What does =SUMIF(A1:A10, \">5\") do?",
+        options: [
+          "Adds all values in A1:A10",
+          "Adds the values in A1:A10 that are greater than 5",
+          "Counts the values greater than 5",
+          "Finds the largest value above 5"
+        ],
+        answer: 1,
+        explain: "SUMIF checks a condition and adds only the cells that match it."
+      },
+      {
+        q: "Which formula gives the average of A1:A10?",
+        options: ["=AVG(A1:A10)", "=MEAN(A1:A10)", "=AVERAGE(A1:A10)", "=TOTAL(A1:A10)"],
+        answer: 2,
+        explain: "AVERAGE adds the numbers and divides by the count of numeric cells."
+      },
+      {
+        q: "What does the #REF! error mean?",
+        options: [
+          "The formula has a spelling mistake",
+          "The formula points to a cell that is no longer valid",
+          "The value is too large",
+          "A number is divided by zero"
+        ],
+        answer: 1,
+        explain: "#REF! appears when a cell a formula uses is deleted or moved away."
+      },
+      {
+        q: "What is a Pivot Table used for?",
+        options: [
+          "Drawing charts only",
+          "Summarizing and analyzing large amounts of data",
+          "Protecting a workbook",
+          "Finding duplicate rows"
+        ],
+        answer: 1,
+        explain: "A Pivot Table groups and summarizes data quickly, for example total sales by region."
       }
     ]
   },
@@ -520,7 +756,6 @@ const SKILLS = [
     name: "DSA Basics",
     icon: "DSA",
     desc: "Complexity, stacks, search",
-    time: 150,
     questions: [
       {
         q: "What is the time complexity of binary search?",
@@ -574,6 +809,360 @@ const SKILLS = [
         ],
         answer: 1,
         explain: "A base case stops the recursion. Without it, the call stack overflows."
+      },
+      {
+        q: "What is the worst-case time complexity of Quick Sort?",
+        options: ["O(n log n)", "O(n²)", "O(log n)", "O(n)"],
+        answer: 1,
+        explain: "With a bad pivot the array splits poorly, so the worst case is O(n²). The average case is O(n log n)."
+      },
+      {
+        q: "Which traversal of a binary search tree visits nodes in sorted order?",
+        options: ["Pre-order", "In-order", "Post-order", "Level-order"],
+        answer: 1,
+        explain: "In-order visits left subtree, root, then right subtree, which gives sorted values for a BST."
+      },
+      {
+        q: "What is the time complexity of linear search?",
+        options: ["O(1)", "O(log n)", "O(n)", "O(n²)"],
+        answer: 2,
+        explain: "Linear search checks items one by one, so in the worst case it checks all n items."
+      },
+      {
+        q: "In a balanced binary tree with n nodes, what is the height?",
+        options: ["O(1)", "O(log n)", "O(n)", "O(n log n)"],
+        answer: 1,
+        explain: "Each level doubles the number of nodes, so a balanced tree has height O(log n)."
+      }
+    ]
+  },
+  {
+    id: "java",
+    name: "Java",
+    icon: "JAVA",
+    desc: "OOP, types, exceptions",
+    questions: [
+      {
+        q: "Which keyword is used to inherit a class in Java?",
+        options: ["implements", "extends", "inherits", "super"],
+        answer: 1,
+        explain: "extends inherits a class. implements is used for interfaces."
+      },
+      {
+        q: "What is the entry point of a Java program?",
+        options: [
+          "start()",
+          "public static void main(String[] args)",
+          "run()",
+          "public void main()"
+        ],
+        answer: 1,
+        explain: "The JVM starts a program from the main method with this exact signature."
+      },
+      {
+        q: "Which of these is a primitive type in Java?",
+        options: ["String", "Integer", "int", "ArrayList"],
+        answer: 2,
+        explain: "int is primitive. String, Integer and ArrayList are objects."
+      },
+      {
+        q: "What does JVM stand for?",
+        options: [
+          "Java Virtual Machine",
+          "Java Variable Manager",
+          "Java Version Manager",
+          "Java Compiler Machine"
+        ],
+        answer: 0,
+        explain: "The Java Virtual Machine runs the compiled bytecode on any platform."
+      },
+      {
+        q: "How many classes can one Java class extend?",
+        options: ["One", "Two", "Unlimited", "None"],
+        answer: 0,
+        explain: "Java supports single inheritance for classes. A class can implement many interfaces."
+      },
+      {
+        q: "Which keyword makes a variable unchangeable?",
+        options: ["static", "final", "const", "fixed"],
+        answer: 1,
+        explain: "final stops reassignment. static makes the variable belong to the class, not to an object."
+      },
+      {
+        q: "What is the default value of an int field in a Java class?",
+        options: ["null", "0", "1", "undefined"],
+        answer: 1,
+        explain: "Numeric fields start at 0, booleans at false, and object fields at null."
+      },
+      {
+        q: "Which collection does NOT allow duplicate elements?",
+        options: ["List", "ArrayList", "Set", "LinkedList"],
+        answer: 2,
+        explain: "Set keeps unique elements. List allows duplicates."
+      },
+      {
+        q: "By default, what does Object.equals() compare?",
+        options: [
+          "The values of the fields",
+          "The memory references (same object)",
+          "The hash codes only",
+          "The class names"
+        ],
+        answer: 1,
+        explain: "The default equals() checks if both references point to the same object. Many classes override it."
+      },
+      {
+        q: "Which of these is an unchecked (runtime) exception?",
+        options: ["IOException", "SQLException", "NullPointerException", "FileNotFoundException"],
+        answer: 2,
+        explain: "NullPointerException is unchecked. The compiler does not force you to handle it."
+      },
+      {
+        q: "What is method overloading?",
+        options: [
+          "Same method name with different parameters",
+          "Same method name in a parent and child class",
+          "A method that returns many values",
+          "A method with no body"
+        ],
+        answer: 0,
+        explain: "Overloading means the same name with different parameter lists. Same name in parent and child is overriding."
+      },
+      {
+        q: "Which block always runs, whether an exception happens or not?",
+        options: ["catch", "finally", "throw", "throws"],
+        answer: 1,
+        explain: "finally runs in both cases. It is used to close files or connections."
+      }
+    ]
+  },
+  {
+    id: "cpp",
+    name: "C++",
+    icon: "C++",
+    desc: "Pointers, STL, OOP",
+    questions: [
+      {
+        q: "Which operator allocates memory on the heap in C++?",
+        options: ["malloc", "new", "alloc", "create"],
+        answer: 1,
+        explain: "new allocates memory and returns a pointer. delete frees it again."
+      },
+      {
+        q: "What does std::cout do?",
+        options: [
+          "Reads input from the keyboard",
+          "Prints output to the console",
+          "Creates a file",
+          "Clears the screen"
+        ],
+        answer: 1,
+        explain: "std::cout is the standard output stream. std::cin reads input."
+      },
+      {
+        q: "Which header do you include to use std::vector?",
+        options: ["<list>", "<vector>", "<array>", "<map>"],
+        answer: 1,
+        explain: "#include <vector> adds the vector class to your file."
+      },
+      {
+        q: "What is a pointer?",
+        options: [
+          "A variable that stores a memory address",
+          "A copy of a variable",
+          "A type of array",
+          "A function that repeats"
+        ],
+        answer: 0,
+        explain: "A pointer holds the address of another variable, for example int *p = &x;"
+      },
+      {
+        q: "Which syntax makes class Dog inherit from class Animal?",
+        options: [
+          "class Dog extends Animal",
+          "class Dog : public Animal",
+          "class Dog implements Animal",
+          "class Dog inherits Animal"
+        ],
+        answer: 1,
+        explain: "C++ uses a colon: class Dog : public Animal { ... };"
+      },
+      {
+        q: "Which line creates a reference to int x?",
+        options: ["int r = &x;", "int &r = x;", "int *r = x;", "ref int r = x;"],
+        answer: 1,
+        explain: "A reference is another name for the same variable. A pointer needs * and the address with &."
+      },
+      {
+        q: "What does delete do?",
+        options: [
+          "Deletes a file",
+          "Frees memory allocated with new",
+          "Clears an array",
+          "Removes a class"
+        ],
+        answer: 1,
+        explain: "delete frees heap memory. For an array from new[], use delete[]."
+      },
+      {
+        q: "What enables runtime polymorphism in C++?",
+        options: ["Templates", "Virtual functions", "Inline functions", "Namespaces"],
+        answer: 1,
+        explain: "A virtual function lets a base class pointer call the child class version at runtime."
+      },
+      {
+        q: "What is the average time complexity of std::sort?",
+        options: ["O(n)", "O(n log n)", "O(log n)", "O(n²)"],
+        answer: 1,
+        explain: "std::sort uses an introsort, which is O(n log n) on average and in the worst case."
+      },
+      {
+        q: "Which function runs when an object is destroyed?",
+        options: ["constructor", "destructor", "deleter", "finalizer"],
+        answer: 1,
+        explain: "The destructor has the class name with ~ in front, like ~Dog()."
+      },
+      {
+        q: "What does #include <iostream> do?",
+        options: [
+          "Adds the input/output stream library",
+          "Starts the main function",
+          "Creates a class",
+          "Compiles the program"
+        ],
+        answer: 0,
+        explain: "It gives you std::cin and std::cout for input and output."
+      },
+      {
+        q: "What is a reference in C++?",
+        options: [
+          "Another name for an existing variable",
+          "A copy of an object",
+          "A pointer that can be NULL",
+          "A type of loop"
+        ],
+        answer: 0,
+        explain: "A reference is an alias. It must be set when created and cannot be changed to point to something else."
+      }
+    ]
+  },
+  {
+    id: "powerbi",
+    name: "Power BI",
+    icon: "PBI",
+    desc: "DAX, reports, data model",
+    questions: [
+      {
+        q: "What is Power BI mainly used for?",
+        options: [
+          "Writing code",
+          "Creating reports and dashboards from data",
+          "Editing photos",
+          "Managing emails"
+        ],
+        answer: 1,
+        explain: "Power BI is a business intelligence tool from Microsoft for reports and dashboards."
+      },
+      {
+        q: "Which language is used for formulas in Power BI?",
+        options: ["SQL", "DAX", "Python", "Java"],
+        answer: 1,
+        explain: "DAX (Data Analysis Expressions) is used for measures and calculated columns."
+      },
+      {
+        q: "What is Power Query used for?",
+        options: [
+          "Connecting to data and cleaning it",
+          "Drawing charts",
+          "Sharing reports",
+          "Writing SQL joins"
+        ],
+        answer: 0,
+        explain: "Power Query is the data preparation step: connect, transform, then load."
+      },
+      {
+        q: "Which file extension is a Power BI Desktop file?",
+        options: [".pbix", ".xlsx", ".docx", ".csv"],
+        answer: 0,
+        explain: ".pbix files hold the report, the data model and the queries."
+      },
+      {
+        q: "What is a measure in Power BI?",
+        options: [
+          "A saved table",
+          "A calculation that is evaluated based on filters at query time",
+          "A chart type",
+          "A data source"
+        ],
+        answer: 1,
+        explain: "A measure, like Total Sales = SUM(Sales[Amount]), is calculated when the report is viewed."
+      },
+      {
+        q: "What does CALCULATE() do in DAX?",
+        options: [
+          "Adds two numbers",
+          "Changes the filter context for a calculation",
+          "Creates a new table",
+          "Sorts a column"
+        ],
+        answer: 1,
+        explain: "CALCULATE() runs an expression with new filters, for example Sales in the year 2025."
+      },
+      {
+        q: "What is the difference between a calculated column and a measure?",
+        options: [
+          "There is no difference",
+          "A calculated column is stored row by row; a measure is calculated when the report is viewed",
+          "A measure is stored in the file; a column is not",
+          "A column works only in Excel"
+        ],
+        answer: 1,
+        explain: "Calculated columns add data to the model. Measures work on aggregated data in the visual."
+      },
+      {
+        q: "What is a slicer in Power BI?",
+        options: [
+          "A chart type",
+          "An on-canvas filter that users can click",
+          "A data refresh tool",
+          "A DAX function"
+        ],
+        answer: 1,
+        explain: "A slicer lets report users filter the visuals, for example by year or region."
+      },
+      {
+        q: "What does the Power BI Service (cloud) let you do?",
+        options: [
+          "Publish, share and view reports in the browser",
+          "Only clean data",
+          "Only write DAX",
+          "Replace Excel"
+        ],
+        answer: 0,
+        explain: "Power BI Service hosts reports online, so people can view and share them."
+      },
+      {
+        q: "What is the main purpose of a relationship between two tables?",
+        options: [
+          "To sort the tables",
+          "To filter data in one table based on the other",
+          "To merge them into one file",
+          "To remove duplicates"
+        ],
+        answer: 1,
+        explain: "Relationships link key columns, for example Sales.CustomerID to Customers.CustomerID, so filters flow across tables."
+      },
+      {
+        q: "Which tool lets Power BI refresh data from an on-premises database?",
+        options: ["Power Query", "On-premises data gateway", "DAX Studio", "OneDrive"],
+        answer: 1,
+        explain: "The on-premises data gateway connects cloud Power BI to data inside a private network."
+      },
+      {
+        q: "Which visual shows sales by region as horizontal bars?",
+        options: ["Pie chart", "Clustered bar chart", "Card", "Gauge"],
+        answer: 1,
+        explain: "A clustered bar chart compares values across categories like regions."
       }
     ]
   }
@@ -588,7 +1177,10 @@ const SKILL_ALIASES = {
   web: ["html", "html5", "css", "css3", "bootstrap", "tailwind", "tailwind css", "sass", "scss", "flexbox", "responsive design"],
   git: ["git", "github", "gitlab", "bitbucket", "version control"],
   excel: ["excel", "ms excel", "microsoft excel", "advanced excel", "pivot table", "pivot tables", "vlookup", "spreadsheet", "spreadsheets"],
-  dsa: ["dsa", "data structure", "data structures", "algorithm", "algorithms", "leetcode", "competitive programming"]
+  dsa: ["dsa", "data structure", "data structures", "algorithm", "algorithms", "leetcode", "competitive programming"],
+  java: ["java", "spring boot", "hibernate", "jsp", "j2ee"],
+  cpp: ["c++", "cpp", "c plus plus", "stl"],
+  powerbi: ["power bi", "powerbi", "power-bi", "dax", "power query"]
 };
 
 // ---- State ----
@@ -606,6 +1198,7 @@ const state = {
 };
 
 const STORE_KEY = "skillproof-best-v1";
+const TEST_TIME = 210; // seconds per test
 
 // ---- Helpers ----
 
@@ -753,7 +1346,7 @@ function startQuiz(skill, fromQueue = false) {
   state.skill = skill;
   state.index = 0;
   state.answers = [];
-  state.timeLeft = skill.time;
+  state.timeLeft = TEST_TIME;
 
   $("quiz-skill").textContent = skill.name;
   startTimer();
