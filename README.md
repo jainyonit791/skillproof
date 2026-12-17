@@ -5,6 +5,8 @@ Test the skills on your resume.
 Many people add skills to their resume that they cannot explain in an interview.
 SkillProof gives a short test for each skill and shows an honest result.
 
+**Live site:** https://skillproof-three-ochre.vercel.app/
+
 ## Features
 
 - 11 skills: JavaScript, Python, SQL, React, HTML & CSS, Git, Excel, DSA Basics, Java, C++, Power BI
