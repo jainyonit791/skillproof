@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillProof — Test the skills on your resume</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">SP</span>
+      <span>SkillProof</span>
+    </div>
+    <span class="tag">Resume skills, tested</span>
+  </header>
+
+  <main id="app">
+    <!-- Home / skill picker -->
+    <section id="home" class="screen active">
+      <div class="hero">
+        <h1>Resume pe likhi skill, sach me aati hai?</h1>
+        <p class="sub">Ek skill choose karo. 8 sawal ka test do. 2-3 minute me pata chalega aap ready ho ya nahi.</p>
+      </div>
+      <div class="resume-box">
+        <h2>Ya resume paste karo</h2>
+        <p class="sub small">Resume ka text paste karo. Hum usme likhi skills dhundh kar seedha test shuru karenge.</p>
+        <textarea id="resume-input" rows="5" placeholder="Resume ka text yahan paste karo... (skills, projects, summary)"></textarea>
+        <div class="resume-row">
+          <button class="btn primary" id="detect-btn" type="button">Detect skills &amp; start</button>
+          <span id="detect-msg" class="muted"></span>
+        </div>
+      </div>
+
+      <div class="divider"><span>ya ek skill khud choose karo</span></div>
+      <div id="skill-grid" class="grid"></div>
+    </section>
+
+    <!-- Detected skills -->
+    <section id="detect" class="screen">
+      <div class="result-card detect-card">
+        <h2>Resume me ye skills mili</h2>
+        <p class="sub small">Jin skills ka test dena hai unhe select karo. Galat detect hui skill hata do.</p>
+        <div id="detect-list" class="detect-list"></div>
+        <p id="detect-warn" class="warn-text" hidden>Kam se kam ek skill select karo.</p>
+        <div class="actions">
+          <button class="btn primary" id="start-detected-btn" type="button">Test shuru karo</button>
+          <button class="btn ghost" id="detect-back-btn" type="button">← Back</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quiz -->
+    <section id="quiz" class="screen">
+      <div class="quiz-head">
+        <button class="btn ghost" id="quit-btn">← Back</button>
+        <div class="quiz-meta">
+          <span id="quiz-skill" class="pill"></span>
+          <span id="quiz-counter" class="muted"></span>
+          <span id="quiz-timer" class="pill timer"></span>
+        </div>
+      </div>
+      <div class="progress"><div id="progress-bar"></div></div>
+      <h2 id="question-text" class="question"></h2>
+      <div id="options" class="options"></div>
+    </section>
+
+    <!-- Result -->
+    <section id="result" class="screen">
+      <div class="result-card">
+        <p id="result-skill" class="pill centered"></p>
+        <div id="score-ring" class="score-ring">
+          <span id="score-text">0/8</span>
+        </div>
+        <h2 id="verdict-title"></h2>
+        <p id="verdict-text" class="sub"></p>
+        <div id="review" class="review"></div>
+        <div class="actions">
+          <button class="btn primary" id="next-btn" type="button" hidden></button>
+          <button class="btn primary" id="retry-btn" type="button">Try again</button>
+          <button class="btn ghost" id="home-btn" type="button">Other skills</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Summary of a resume session -->
+    <section id="summary" class="screen">
+      <div class="result-card">
+        <h2>Test complete</h2>
+        <p id="summary-sub" class="sub"></p>
+        <div id="summary-list" class="review"></div>
+        <div class="actions">
+          <button class="btn primary" id="summary-retry-btn" type="button">Test again</button>
+          <button class="btn ghost" id="summary-home-btn" type="button">Home</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">Made for honest resumes.</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
