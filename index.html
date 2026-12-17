@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SkillProof — Test the skills on your resume</title>
+  <title>SkillProof — Resume Skill Verification</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -12,39 +12,39 @@
       <span class="logo">SP</span>
       <span>SkillProof</span>
     </div>
-    <span class="tag">Resume skills, tested</span>
+    <span class="tag">Resume Skill Verification</span>
   </header>
 
   <main id="app">
     <!-- Home / skill picker -->
     <section id="home" class="screen active">
       <div class="hero">
-        <h1>Resume pe likhi skill, sach me aati hai?</h1>
-        <p class="sub">Ek skill choose karo. 12 sawal ka test do. 3-4 minute me pata chalega aap ready ho ya nahi.</p>
+        <h1>Are the skills on your resume truly yours?</h1>
+        <p class="sub">Select a skill and answer 12 questions in 3–4 minutes. Receive an honest assessment before the interview.</p>
       </div>
       <div class="resume-box">
-        <h2>Ya resume paste karo</h2>
-        <p class="sub small">Resume ka text paste karo. Hum usme likhi skills dhundh kar seedha test shuru karenge.</p>
-        <textarea id="resume-input" rows="5" placeholder="Resume ka text yahan paste karo... (skills, projects, summary)"></textarea>
+        <h2>Verify skills from your resume</h2>
+        <p class="sub small">Paste your resume text below. We will identify the skills mentioned and prepare a test for each one.</p>
+        <textarea id="resume-input" rows="5" placeholder="Paste your resume text here (skills, projects, summary)..."></textarea>
         <div class="resume-row">
           <button class="btn primary" id="detect-btn" type="button">Detect skills &amp; start</button>
           <span id="detect-msg" class="muted"></span>
         </div>
       </div>
 
-      <div class="divider"><span>ya ek skill khud choose karo</span></div>
+      <div class="divider"><span>or choose a skill manually</span></div>
       <div id="skill-grid" class="grid"></div>
     </section>
 
     <!-- Detected skills -->
     <section id="detect" class="screen">
       <div class="result-card detect-card">
-        <h2>Resume me ye skills mili</h2>
-        <p class="sub small">Jin skills ka test dena hai unhe select karo. Galat detect hui skill hata do.</p>
+        <h2>Skills detected in your resume</h2>
+        <p class="sub small">Select the skills you want to test. Uncheck any skill that was detected by mistake.</p>
         <div id="detect-list" class="detect-list"></div>
-        <p id="detect-warn" class="warn-text" hidden>Kam se kam ek skill select karo.</p>
+        <p id="detect-warn" class="warn-text" hidden>Select at least one skill.</p>
         <div class="actions">
-          <button class="btn primary" id="start-detected-btn" type="button">Test shuru karo</button>
+          <button class="btn primary" id="start-detected-btn" type="button">Start assessment</button>
           <button class="btn ghost" id="detect-back-btn" type="button">← Back</button>
         </div>
       </div>
@@ -53,7 +53,7 @@
     <!-- Quiz -->
     <section id="quiz" class="screen">
       <div class="quiz-head">
-        <button class="btn ghost" id="quit-btn">← Back</button>
+        <button class="btn ghost" id="quit-btn">← Exit</button>
         <div class="quiz-meta">
           <span id="quiz-skill" class="pill"></span>
           <span id="quiz-counter" class="muted"></span>
@@ -70,14 +70,14 @@
       <div class="result-card">
         <p id="result-skill" class="pill centered"></p>
         <div id="score-ring" class="score-ring">
-          <span id="score-text">0/8</span>
+          <span id="score-text">0/12</span>
         </div>
         <h2 id="verdict-title"></h2>
         <p id="verdict-text" class="sub"></p>
         <div id="review" class="review"></div>
         <div class="actions">
           <button class="btn primary" id="next-btn" type="button" hidden></button>
-          <button class="btn primary" id="retry-btn" type="button">Try again</button>
+          <button class="btn primary" id="retry-btn" type="button">Retry test</button>
           <button class="btn ghost" id="home-btn" type="button">Other skills</button>
         </div>
       </div>
@@ -86,18 +86,18 @@
     <!-- Summary of a resume session -->
     <section id="summary" class="screen">
       <div class="result-card">
-        <h2>Test complete</h2>
+        <h2>Assessment complete</h2>
         <p id="summary-sub" class="sub"></p>
         <div id="summary-list" class="review"></div>
         <div class="actions">
-          <button class="btn primary" id="summary-retry-btn" type="button">Test again</button>
-          <button class="btn ghost" id="summary-home-btn" type="button">Home</button>
+          <button class="btn primary" id="summary-retry-btn" type="button">Repeat assessment</button>
+          <button class="btn ghost" id="summary-home-btn" type="button">Back to home</button>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">Made for honest resumes.</footer>
+  <footer class="footer">SkillProof · Honest skill verification for professionals</footer>
 
   <script src="app.js"></script>
 </body>

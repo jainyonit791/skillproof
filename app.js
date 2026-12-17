@@ -1222,10 +1222,10 @@ function saveBest(skillId, score, total) {
 }
 
 function verdictFor(pct) {
-  if (pct >= 90) return { key: "strong", title: "Really verified", text: "Strong score. You can defend this skill in an interview with confidence." };
-  if (pct >= 70) return { key: "strong", title: "Verified", text: "Good score. You know the basics well. Revise the questions you missed." };
-  if (pct >= 40) return { key: "ok", title: "Almost there", text: "You know some of it, but the gaps will show in an interview. Practice more." };
-  return { key: "weak", title: "Not ready yet", text: "This skill needs real work. Better to learn it properly before you put it on your resume." };
+  if (pct >= 90) return { key: "strong", title: "Strong — Verified", text: "Excellent result. You can discuss this skill confidently in an interview." };
+  if (pct >= 70) return { key: "strong", title: "Verified", text: "Good result. You understand the fundamentals. Review the questions you missed." };
+  if (pct >= 40) return { key: "ok", title: "Needs improvement", text: "Your knowledge has gaps that may show in an interview. More practice is recommended." };
+  return { key: "weak", title: "Not ready", text: "This skill needs substantial study. Do not list it on your resume until you can answer these questions confidently." };
 }
 
 function showScreen(id) {
@@ -1428,7 +1428,7 @@ function chooseAnswer(chosen) {
   state.answers.push({ correct: isCorrect });
 
   const explain = $("explain");
-  explain.textContent = (isCorrect ? "Sahi! " : "Galat. ") + q.explain;
+  explain.textContent = (isCorrect ? "Correct. " : "Incorrect. ") + q.explain;
 
   const nextRow = document.createElement("div");
   nextRow.id = "next-row";
@@ -1512,7 +1512,7 @@ function finishQuiz() {
     retryBtn.hidden = false;
     nextBtn.hidden = true;
   }
-  $("home-btn").textContent = state.fromQueue ? "Home" : "Other skills";
+  $("home-btn").textContent = state.fromQueue ? "Back to home" : "Other skills";
 
   showScreen("result");
 }
@@ -1541,12 +1541,12 @@ $("detect-btn").addEventListener("click", () => {
   const msg = $("detect-msg");
   msg.textContent = "";
   if (!text) {
-    msg.textContent = "Pehle resume text paste karo.";
+    msg.textContent = "Please paste your resume text first.";
     return;
   }
   const matches = detectSkills(text);
   if (!matches.length) {
-    msg.textContent = "Koi skill detect nahi hui. Neeche se skill choose karo.";
+    msg.textContent = "No skills detected. Please choose a skill manually.";
     return;
   }
   detectWarn.hidden = true;
